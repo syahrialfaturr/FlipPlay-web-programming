@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Studio - FlipPlay</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="brand">Flip<span>Play</span></a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Beranda</a>
+                <a href="creator-studio.html" id="nav-creator-studio" class="nav-link active hidden">Creator Studio</a>
+                <span id="nav-user-info" class="nav-user hidden"></span>
+                <a href="login.html" id="nav-login" class="btn btn-secondary btn-sm">Login</a>
+                <a href="register.html" id="nav-register" class="btn btn-primary btn-sm">Register</a>
+                <button type="button" id="btn-logout" class="btn btn-danger btn-sm hidden">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div>
+                <h1>Creator Studio</h1>
+                <p>Kelola konten FlipPlay: tambah, unggah poster, ubah, dan hapus media.</p>
+            </div>
+            <button type="button" id="btn-check-session" class="btn btn-secondary btn-sm">
+                Cek Sesi (Protected /auth/me)
+            </button>
+        </section>
+
+        <div id="studio-alert" class="alert hidden"></div>
+
+        <div class="studio-grid">
+            <!-- Panel Form Tambah / Edit Media -->
+            <section class="card">
+                <h2 id="form-title">Tambah Konten Baru</h2>
+                <p class="card-subtitle" id="form-subtitle">Unggah poster menggunakan <code>FormData</code> (JPG/JPEG/PNG/WEBP, maks 2MB).</p>
+
+                <form id="media-form" novalidate>
+                    <input type="hidden" id="media-id" value="">
+
+                    <div class="form-grid">
+                        <div class="form-group full">
+                            <label for="title">Judul</label>
+                            <input type="text" id="title" name="title" placeholder="Contoh: Naruto Shippuden">
+                            <span class="field-error" id="error-title"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="category">Kategori</label>
+                            <input type="text" id="category" name="category" placeholder="Contoh: Anime / Komik">
+                            <span class="field-error" id="error-category"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="genre">Genre</label>
+                            <input type="text" id="genre" name="genre" placeholder="Contoh: Action">
+                            <span class="field-error" id="error-genre"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="type">Tipe</label>
+                            <select id="type" name="type">
+                                <option value="">-- Pilih Tipe --</option>
+                                <option value="video">video</option>
+                                <option value="reading">reading</option>
+                            </select>
+                            <span class="field-error" id="error-type"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="rating">Rating (0 - 10)</label>
+                            <input type="number" id="rating" name="rating" step="0.1" min="0" max="10" placeholder="8.5">
+                            <span class="field-error" id="error-rating"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="episode">Episode (opsional)</label>
+                            <input type="number" id="episode" name="episode" min="1" placeholder="12">
+                            <span class="field-error" id="error-episode"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="chapter">Chapter (opsional)</label>
+                            <input type="number" id="chapter" name="chapter" min="1" placeholder="100">
+                            <span class="field-error" id="error-chapter"></span>
+                        </div>
+
+                        <div class="form-group full">
+                            <label for="description">Deskripsi</label>
+                            <textarea id="description" name="description" rows="3" placeholder="Ringkasan cerita media..."></textarea>
+                            <span class="field-error" id="error-description"></span>
+                        </div>
+
+                        <div class="form-group full">
+                            <label for="poster">Poster / Cover (opsional saat edit)</label>
+                            <input type="file" id="poster" name="poster" accept="image/png,image/jpeg,image/webp">
+                            <span class="field-error" id="error-poster"></span>
+                            <div id="poster-preview" class="preview-box hidden">
+                                <img id="poster-preview-img" src="" alt="Preview Poster">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="submit-btn" class="btn btn-primary">Simpan Konten</button>
+                        <button type="button" id="cancel-edit-btn" class="btn btn-secondary hidden">Batal Edit</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Panel Daftar Media Creator -->
+            <section class="card">
+                <h2>Daftar Konten FlipPlay</h2>
+                <p class="card-subtitle">Data diambil dari endpoint protected <code>GET /api/creator/media</code>.</p>
+
+                <div id="studio-loading" class="status-box hidden">Memuat daftar konten...</div>
+                <div id="studio-empty" class="status-box hidden">Belum ada konten. Tambahkan lewat form di samping.</div>
+                <div id="studio-list"></div>
+            </section>
+        </div>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/creator.js"></script>
+</body>
+</html>

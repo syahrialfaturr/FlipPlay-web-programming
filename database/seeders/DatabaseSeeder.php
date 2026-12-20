@@ -3,21 +3,20 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $this->call(CreatorSeeder::class);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $demoUser = User::firstOrNew([
+            'email' => 'user@flipplay.com',
         ]);
+        $demoUser->name = 'FlipPlay User';
+        $demoUser->password = 'user12345'; // minimal 8 karakter
+        $demoUser->role = 'user';
+        $demoUser->save();
     }
 }

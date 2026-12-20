@@ -8,6 +8,7 @@ use App\Http\Requests\UpdateMediaRequest;
 use App\Http\Resources\MediaResource;
 use App\Models\Media;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class MediaController extends Controller
 {
@@ -30,27 +31,49 @@ class MediaController extends Controller
         return new MediaResource($media->load('members'));
     }
 
-    // Menambahkan media baru
+    // Menambahkan media baru beserta poster
     public function store(StoreMediaRequest $request)
     {
-        $media = Media::create($request->validated());
+        $data = $request->validated();
+
+        if ($request->hasFile('poster')) {
+            $data['poster'] = $request->file('poster')
+                ->store('posters', 'public');
+        }
+
+        $media = Media::create($data);
 
         return (new MediaResource($media))
             ->response()
             ->setStatusCode(201);
     }
 
-    // Memperbarui data media
+    // Memperbarui data media beserta poster
     public function update(UpdateMediaRequest $request, Media $media)
     {
-        $media->update($request->validated());
+        $data = $request->validated();
+
+        if ($request->hasFile('poster')) {
+            if ($media->poster) {
+                Storage::disk('public')->delete($media->poster);
+            }
+
+            $data['poster'] = $request->file('poster')
+                ->store('posters', 'public');
+        }
+
+        $media->update($data);
 
         return new MediaResource($media->fresh());
     }
 
-    // Menghapus media
+    // Menghapus media beserta poster
     public function destroy(Media $media)
     {
+        if ($media->poster) {
+            Storage::disk('public')->delete($media->poster);
+        }
+
         $media->delete();
 
         return response()->json([

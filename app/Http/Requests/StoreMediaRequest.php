@@ -18,6 +18,7 @@ class StoreMediaRequest extends FormRequest
             'category' => 'required|string|max:100',
             'genre' => 'required|string|max:100',
             'description' => 'required|string',
+            'poster' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'rating' => 'required|numeric|min:0|max:10',
             'type' => 'required|in:video,reading',
             'episode' => 'nullable|integer|min:1',

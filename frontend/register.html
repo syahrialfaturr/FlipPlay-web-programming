@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - FlipPlay</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="brand">Flip<span>Play</span></a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Beranda</a>
+                <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="auth-wrapper">
+        <div class="card">
+            <h1>Buat Akun</h1>
+            <p class="card-subtitle">Daftar sebagai pengguna baru FlipPlay (role default: <strong>user</strong>).</p>
+
+            <div id="register-alert" class="alert hidden"></div>
+
+            <form id="register-form" novalidate>
+                <div class="form-group">
+                    <label for="name">Nama Lengkap</label>
+                    <input type="text" id="name" name="name" placeholder="Nama lengkap kamu" required>
+                    <span class="field-error" id="error-name"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="nama@email.com" required>
+                    <span class="field-error" id="error-email"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Minimal 8 karakter" required>
+                    <span class="field-error" id="error-password"></span>
+                </div>
+
+                <button type="submit" id="register-btn" class="btn btn-primary" style="width:100%;">
+                    Daftar Sekarang
+                </button>
+            </form>
+
+            <p class="auth-footer">
+                Sudah punya akun? <a href="login.html">Login di sini</a>
+            </p>
+        </div>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        if (isLoggedIn()) {
+            window.location.replace('index.html');
+        }
+
+        const form = document.getElementById('register-form');
+        const submitBtn = document.getElementById('register-btn');
+        const alertEl = document.getElementById('register-alert');
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            clearFieldErrors(form);
+            showAlert(alertEl, '');
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Mendaftarkan...';
+
+            const payload = {
+                name: form.name.value.trim(),
+                email: form.email.value.trim(),
+                password: form.password.value,
+            };
+
+            try {
+                // Memakai fetch manual karena saat register belum memiliki token
+                const response = await fetch(`${API_BASE_URL}/auth/register`, {
+                    method: 'POST',
+                    headers: {
+                        Accept: 'application/json',
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(payload),
+                });
+
+                const result = await response.json().catch(() => null);
+
+                if (response.status === 422) {
+                    showFieldErrors(form, result?.errors);
+                    showAlert(alertEl, 'Periksa kembali data yang kamu masukkan.', 'error');
+                    return;
+                }
+
+                if (!response.ok) {
+                    showAlert(alertEl, result?.message || 'Registrasi gagal.', 'error');
+                    return;
+                }
+
+                saveSession(result);
+                showAlert(alertEl, 'Registrasi berhasil! Mengalihkan ke beranda...', 'success');
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 600);
+            } catch (error) {
+                showAlert(alertEl, `Gagal terhubung ke server: ${error.message}`, 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Daftar Sekarang';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - FlipPlay</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="brand">Flip<span>Play</span></a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Beranda</a>
+                <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="auth-wrapper">
+        <div class="card">
+            <h1>Login ke FlipPlay</h1>
+            <p class="card-subtitle">Masuk untuk mengakses fitur sesuai role akun kamu.</p>
+
+            <div id="login-alert" class="alert hidden"></div>
+
+            <form id="login-form" novalidate>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="nama@email.com" required>
+                    <span class="field-error" id="error-email"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Masukkan password" required>
+                    <span class="field-error" id="error-password"></span>
+                </div>
+
+                <button type="submit" id="login-btn" class="btn btn-primary" style="width:100%;">
+                    Masuk
+                </button>
+            </form>
+
+            <p class="auth-footer">
+                Belum punya akun? <a href="register.html">Register di sini</a>
+            </p>
+        </div>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        const form = document.getElementById('login-form');
+        const submitBtn = document.getElementById('login-btn');
+        const alertEl = document.getElementById('login-alert');
+
+        // Tampilkan pesan jelas berdasarkan alasan redirect (401, 403, route guard, logout)
+        const params = new URLSearchParams(window.location.search);
+        const reason = params.get('reason');
+        if (reason === 'expired') {
+            showAlert(alertEl, 'Sesi kamu telah berakhir atau token tidak valid (401). Silakan login kembali.', 'error');
+        } else if (reason === 'unauthorized') {
+            showAlert(alertEl, 'Kamu harus login terlebih dahulu untuk mengakses Creator Studio.', 'info');
+        } else if (reason === 'forbidden') {
+            showAlert(alertEl, 'Akses ditolak (403). Halaman Creator Studio hanya untuk role creator.', 'error');
+        } else if (reason === 'logout') {
+            showAlert(alertEl, 'Kamu berhasil logout.', 'success');
+        }
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            clearFieldErrors(form);
+            showAlert(alertEl, '');
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Memproses login...';
+
+            const payload = {
+                email: form.email.value.trim(),
+                password: form.password.value,
+            };
+
+            try {
+                // Memakai fetch manual (bukan apiFetch) agar 401 karena password salah
+                // tidak memicu handleExpiredSession().
+                const response = await fetch(`${API_BASE_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        Accept: 'application/json',
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(payload),
+                });
+
+                const result = await response.json().catch(() => null);
+
+                if (response.status === 422) {
+                    showFieldErrors(form, result?.errors);
+                    showAlert(alertEl, 'Periksa kembali email dan password.', 'error');
+                    return;
+                }
+
+                if (response.status === 401) {
+                    showAlert(alertEl, result?.message || 'Email atau password salah.', 'error');
+                    return;
+                }
+
+                if (!response.ok) {
+                    showAlert(alertEl, result?.message || 'Login gagal.', 'error');
+                    return;
+                }
+
+                saveSession(result);
+                const role = result?.user?.role;
+                if (role === 'creator') {
+                    window.location.href = 'creator-studio.html';
+                } else {
+                    window.location.href = 'index.html';
+                }
+            } catch (error) {
+                showAlert(alertEl, `Gagal terhubung ke server: ${error.message}`, 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Masuk';
+            }
+        });
+    </script>
+</body>
+</html>

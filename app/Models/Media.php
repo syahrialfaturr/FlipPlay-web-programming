@@ -15,6 +15,7 @@ class Media extends Model
         'category',
         'genre',
         'description',
+        'poster',
         'rating',
         'type',
         'episode',
