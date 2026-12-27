@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\MediaController;
 use App\Http\Controllers\Api\MemberController;
 use App\Http\Controllers\Api\MemberCollectionController;
+use App\Http\Controllers\Api\WatchlistController;
 
 // ==========================================
 // 1. AUTHENTICATION - JWT
@@ -54,6 +55,11 @@ Route::middleware('auth:api')->group(function () {
         '/members/{member}/collection/{media}',
         [MemberCollectionController::class, 'destroy']
     );
+
+    // Watchlist pribadi user yang sedang login
+    Route::get('/watchlist', [WatchlistController::class, 'index']);
+    Route::post('/watchlist/{media}', [WatchlistController::class, 'store']);
+    Route::delete('/watchlist/{media}', [WatchlistController::class, 'destroy']);
 
 });
 

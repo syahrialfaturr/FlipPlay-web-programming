@@ -27,4 +27,10 @@ class Media extends Model
         return $this->belongsToMany(Member::class, 'member_media')
                     ->withTimestamps();
     }
+
+    public function watchlistedBy(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'media_user')
+                    ->withTimestamps();
+    }
 }

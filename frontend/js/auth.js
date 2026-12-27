@@ -38,6 +38,7 @@ function isLoggedIn() {
 // Menyesuaikan tampilan navbar berdasarkan status login & role
 function renderNavbar() {
     const creatorLink = document.getElementById('nav-creator-studio');
+    const watchlistLink = document.getElementById('nav-watchlist');
     const loginLink = document.getElementById('nav-login');
     const registerLink = document.getElementById('nav-register');
     const userInfoEl = document.getElementById('nav-user-info');
@@ -57,6 +58,7 @@ function renderNavbar() {
     }
 
     if (loggedIn) {
+        if (watchlistLink) watchlistLink.classList.remove('hidden');
         if (loginLink) loginLink.classList.add('hidden');
         if (registerLink) registerLink.classList.add('hidden');
         if (logoutBtn) logoutBtn.classList.remove('hidden');
@@ -66,6 +68,7 @@ function renderNavbar() {
             userInfoEl.textContent = `${displayName} (${role || 'user'})`;
         }
     } else {
+        if (watchlistLink) watchlistLink.classList.add('hidden');
         if (loginLink) loginLink.classList.remove('hidden');
         if (registerLink) registerLink.classList.remove('hidden');
         if (logoutBtn) logoutBtn.classList.add('hidden');
@@ -75,6 +78,25 @@ function renderNavbar() {
     if (logoutBtn && !logoutBtn.dataset.bound) {
         logoutBtn.dataset.bound = 'true';
         logoutBtn.addEventListener('click', handleLogout);
+    }
+
+    const navToggle = document.getElementById('nav-toggle');
+    const navLinksEl = document.getElementById('nav-links');
+    if (navToggle && navLinksEl && !navToggle.dataset.bound) {
+        navToggle.dataset.bound = 'true';
+        navToggle.addEventListener('click', () => {
+            const isOpen = navLinksEl.classList.toggle('open');
+            navToggle.setAttribute('aria-expanded', String(isOpen));
+            navToggle.textContent = isOpen ? '✕' : '☰';
+        });
+
+        navLinksEl.addEventListener('click', (event) => {
+            if (event.target.closest('a, button') && navLinksEl.classList.contains('open')) {
+                navLinksEl.classList.remove('open');
+                navToggle.setAttribute('aria-expanded', 'false');
+                navToggle.textContent = '☰';
+            }
+        });
     }
 }
 

@@ -235,6 +235,44 @@
           }
         }
       ]
+    },
+    {
+      "name": "5. User Watchlist (Protected)",
+      "item": [
+        {
+          "name": "Get My Watchlist",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{access_token}}" }
+            ],
+            "url": "{{base_url}}/watchlist"
+          }
+        },
+        {
+          "name": "Add Media to Watchlist",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{access_token}}" }
+            ],
+            "url": "{{base_url}}/watchlist/{{media_id}}"
+          }
+        },
+        {
+          "name": "Remove Media from Watchlist",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{access_token}}" }
+            ],
+            "url": "{{base_url}}/watchlist/{{media_id}}"
+          }
+        }
+      ]
     }
   ]
 }

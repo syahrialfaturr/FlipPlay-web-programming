@@ -47,6 +47,14 @@ Format Header Wajib:
 | PUT/PATCH | `/api/creator/media/{media}` | Ya (Bearer) | `creator` | Memperbarui media & opsional `poster` (gunakan `POST` + `_method=PATCH` untuk upload file) |
 | DELETE    | `/api/creator/media/{media}` | Ya (Bearer) | `creator` | Menghapus media beserta file poster dari storage                                           |
 
+### 5. User Watchlist
+
+| Method | Endpoint                  | Auth        | Role              | Deskripsi                                                                 |
+| :----- | :------------------------ | :---------- | :---------------- | :------------------------------------------------------------------------ |
+| GET    | `/api/watchlist`          | Ya (Bearer) | `user`, `creator` | Menampilkan daftar watchlist pribadi milik user yang sedang login         |
+| POST   | `/api/watchlist/{media}`  | Ya (Bearer) | `user`, `creator` | Menambahkan media ke watchlist pribadi (menolak duplikat dengan `409`)    |
+| DELETE | `/api/watchlist/{media}`  | Ya (Bearer) | `user`, `creator` | Menghapus media dari watchlist pribadi                                    |
+
 ## Field Upload & Validasi Media
 
 - `title` (required, string, max 255, unique)

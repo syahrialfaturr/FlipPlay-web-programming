@@ -3,15 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FlipPlay - Katalog Media</title>
+    <title>FlipPlay - Digital Entertainment Platform</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <header class="navbar">
         <div class="navbar-inner">
             <a href="index.html" class="brand">Flip<span>Play</span></a>
-            <nav class="nav-links">
-                <a href="index.html" class="nav-link active">Beranda</a>
+            <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+            <nav class="nav-links" id="nav-links">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#content" class="nav-link">Content</a>
+                <a href="#vibe-grid" class="nav-link">Vibe Grid</a>
+                <a href="#watchlist-section" id="nav-watchlist" class="nav-link hidden">Watchlist</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact</a>
                 <a href="creator-studio.html" id="nav-creator-studio" class="nav-link hidden">Creator Studio</a>
                 <span id="nav-user-info" class="nav-user hidden"></span>
                 <a href="login.html" id="nav-login" class="btn btn-secondary btn-sm">Login</a>
@@ -21,23 +27,224 @@
         </div>
     </header>
 
-    <main class="container">
-        <section class="hero">
-            <div>
-                <h1>Katalog FlipPlay</h1>
-                <p>Temukan koleksi video dan bacaan terbaru langsung dari API FlipPlay.</p>
+    <main>
+        <!-- HERO SECTION (Modul 1 + Duolingo Theme) -->
+        <section id="home" class="hero-landing">
+            <div class="container hero-landing-inner">
+                <div class="hero-copy">
+                    <span class="section-eyebrow">DIGITAL ENTERTAINMENT PLATFORM</span>
+                    <h1>Semua Hiburan <span>Dalam Satu Tempat</span></h1>
+                    <p>
+                        FlipPlay merupakan platform hiburan digital yang mengintegrasikan streaming video
+                        dan digital reading dalam satu pengalaman yang praktis, seru, dan menyenangkan.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#vibe-grid" class="btn btn-primary">Jelajahi Konten</a>
+                        <a href="#contact" class="btn btn-secondary">Hubungi Kami</a>
+                    </div>
+                </div>
+
+                <div class="hero-stats-card">
+                    <div class="stats-grid">
+                        <div class="stat-box stat-green">
+                            <span class="stat-num">4+</span>
+                            <span class="stat-label">Jenis Konten</span>
+                        </div>
+                        <div class="stat-box stat-blue">
+                            <span class="stat-num">24/7</span>
+                            <span class="stat-label">Akses Hiburan</span>
+                        </div>
+                    </div>
+                    <div class="stat-banner">
+                        <strong>Watch. Read. Enjoy.</strong>
+                        <span>Nikmati hiburan favorit dalam satu platform.</span>
+                    </div>
+                </div>
             </div>
-            <form id="search-form" class="search-bar">
-                <input type="text" id="search-input" placeholder="Cari judul media...">
-                <button type="submit" id="search-btn" class="btn btn-primary">Cari</button>
-            </form>
         </section>
 
-        <div id="status-alert" class="alert hidden"></div>
-        <div id="loading-box" class="status-box hidden">Memuat katalog media FlipPlay...</div>
-        <div id="empty-box" class="status-box hidden">Belum ada konten media yang tersedia.</div>
-        <section id="media-list" class="media-grid"></section>
+        <!-- CONTENT CATEGORIES SECTION (Modul 1) -->
+        <section id="content" class="landing-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">CONTENT</span>
+                    <h2>Temukan Hiburan Favorit</h2>
+                    <p>Jelajahi berbagai pilihan hiburan digital yang tersedia di FlipPlay.</p>
+                </div>
+
+                <div class="category-grid">
+                    <article class="category-card">
+                        <div class="category-banner cat-green">ANIME</div>
+                        <div class="category-body">
+                            <span class="badge badge-type">VIDEO</span>
+                            <h3>Anime</h3>
+                            <p>Nikmati berbagai anime dengan cerita menarik, karakter ikonik, dan plot twist seru.</p>
+                            <button type="button" class="btn btn-secondary btn-sm btn-category-filter" data-filter="Anime">
+                                Jelajahi Anime
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="category-card">
+                        <div class="category-banner cat-blue">DRAMA</div>
+                        <div class="category-body">
+                            <span class="badge badge-type">VIDEO</span>
+                            <h3>Drama</h3>
+                            <p>Temukan berbagai drama pilihan dari kisah sekolah hingga petualangan keluarga.</p>
+                            <button type="button" class="btn btn-secondary btn-sm btn-category-filter" data-filter="Drama">
+                                Jelajahi Drama
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="category-card">
+                        <div class="category-banner cat-orange">MANGA</div>
+                        <div class="category-body">
+                            <span class="badge badge-rating">READER</span>
+                            <h3>Manga</h3>
+                            <p>Baca manga pilihan dengan cerita seru dan karakter favorit di mana saja.</p>
+                            <button type="button" class="btn btn-secondary btn-sm btn-category-filter" data-filter="Manga">
+                                Jelajahi Manga
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="category-card">
+                        <div class="category-banner cat-purple">LIGHT NOVEL</div>
+                        <div class="category-body">
+                            <span class="badge badge-rating">READER</span>
+                            <h3>Light Novel</h3>
+                            <p>Baca berbagai novel pilihan dengan pengalaman membaca yang nyaman dan praktis.</p>
+                            <button type="button" class="btn btn-secondary btn-sm btn-category-filter" data-filter="Novel">
+                                Jelajahi Novel
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- THE VIBE GRID (Modul 2 + Backend API Modul 6) -->
+        <section id="vibe-grid" class="landing-section landing-section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">DISCOVER YOUR VIBE</span>
+                    <h2>The Vibe Grid</h2>
+                    <p>Temukan konten favorit melalui pencarian dan filter berdasarkan suasana hati.</p>
+                </div>
+
+                <div class="vibe-controls">
+                    <form id="search-form" class="search-bar search-bar-wide">
+                        <input type="text" id="search-input" placeholder="Cari judul, kategori, atau genre...">
+                        <button type="submit" id="search-btn" class="btn btn-primary">Cari</button>
+                        <button type="button" id="reset-filter-btn" class="btn btn-secondary">Reset</button>
+                    </form>
+
+                    <div class="aura-wrapper">
+                        <span class="aura-title">Choose Your Aura</span>
+                        <div class="aura-buttons" id="aura-buttons">
+                            <button type="button" class="btn btn-sm aura-btn active" data-aura="all">All Vibes</button>
+                            <button type="button" class="btn btn-sm aura-btn" data-aura="high-energy">High Energy (Action)</button>
+                            <button type="button" class="btn btn-sm aura-btn" data-aura="drama">Chill & Drama</button>
+                            <button type="button" class="btn btn-sm aura-btn" data-aura="top-rated">Top Rated (★ 8.7+)</button>
+                            <button type="button" class="btn btn-sm aura-btn" data-aura="reading">Reading Mode</button>
+                        </div>
+                    </div>
+
+                    <p id="vibe-count" class="vibe-count"></p>
+                </div>
+
+                <div id="status-alert" class="alert hidden"></div>
+                <div id="loading-box" class="status-box hidden">Memuat katalog media FlipPlay...</div>
+                <div id="empty-box" class="status-box hidden">Belum ada konten media yang sesuai.</div>
+                <section id="media-list" class="media-grid"></section>
+            </div>
+        </section>
+
+        <!-- WATCHLIST PRIBADI USER (Hanya tampil jika sudah login) -->
+        <section id="watchlist-section" class="landing-section hidden">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">KOLEKSI PRIBADI</span>
+                    <h2>Watchlist Saya</h2>
+                    <p>Daftar media favorit yang kamu simpan untuk ditonton atau dibaca nanti.</p>
+                </div>
+
+                <div id="watchlist-alert" class="alert hidden"></div>
+                <div id="watchlist-loading" class="status-box hidden">Memuat watchlist kamu...</div>
+                <div id="watchlist-empty" class="status-box hidden">Watchlist kamu masih kosong. Tambahkan media dari The Vibe Grid!</div>
+                <section id="watchlist-list" class="media-grid"></section>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION (Modul 1) -->
+        <section id="about" class="landing-section">
+            <div class="container">
+                <div class="about-box">
+                    <span class="section-eyebrow">ABOUT FLIPPLAY</span>
+                    <h2>Satu Platform untuk Berbagai Hiburan</h2>
+                    <p>
+                        FlipPlay merupakan platform hiburan digital yang mengintegrasikan layanan streaming video
+                        dan digital reading ke dalam satu aplikasi web. Pengguna dapat menikmati anime, drama,
+                        manga, dan light novel dalam satu pengalaman yang terpadu.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION (Modul 1) -->
+        <section id="contact" class="landing-section landing-section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">CONTACT</span>
+                    <h2>Hubungi Kami</h2>
+                    <p>Punya pertanyaan atau masukan? Sampaikan kepada kami.</p>
+                </div>
+
+                <div class="card contact-card">
+                    <div id="contact-alert" class="alert hidden"></div>
+                    <form id="contact-form" novalidate>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="contact-name">Nama</label>
+                                <input type="text" id="contact-name" placeholder="Masukkan nama" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-email">Email</label>
+                                <input type="email" id="contact-email" placeholder="Masukkan email" required>
+                            </div>
+                            <div class="form-group full">
+                                <label for="contact-message">Pesan</label>
+                                <textarea id="contact-message" rows="4" placeholder="Tulis pesan..." required></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;">Kirim Pesan</button>
+                    </form>
+                </div>
+            </div>
+        </section>
     </main>
+
+    <!-- FOOTER (Modul 1) -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <a href="#home" class="brand">Flip<span>Play</span></a>
+                <p>Platform hiburan digital untuk streaming dan digital reading dalam satu pengalaman.</p>
+            </div>
+            <div class="footer-nav">
+                <h4>Navigasi</h4>
+                <a href="#home">Home</a>
+                <a href="#content">Content</a>
+                <a href="#vibe-grid">Vibe Grid</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Copyright 2026 FlipPlay</p>
+        </div>
+    </footer>
 
     <script src="js/config.js"></script>
     <script src="js/api.js"></script>
